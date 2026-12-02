@@ -157,6 +157,7 @@ bitnet-mind-governance/
 │   ├── parallel_pipeline.md      TP + PP research direction
 │   └── citing.md                 BibTeX
 ├── METHODOLOGY.md                governance-overhead measurement protocol
+├── ROADMAP.md                    planned work and device records
 ├── pyproject.toml                ruff + pytest configuration
 ├── assets/logo.svg               project logo
 └── .github/workflows/ci.yml      lint, tests and cross-arch root comparison
