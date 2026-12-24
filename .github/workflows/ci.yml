@@ -10,11 +10,11 @@ permissions:
   contents: read
 
 env:
-  MINDC_VERSION: v0.10.4
+  MINDC_VERSION: v0.10.6
   # sha256 of the published release archives, pinned here so a replaced
   # download cannot pass silently.
-  MINDC_SHA256_X64: b887ddedaa03a5a5d7124456d4b433bce5782b66d9dacac58c9dcf9083dc8003
-  MINDC_SHA256_ARM64: 4856acf7360e196e09d7576fd3d2d4b3c2c98d344350c313a2c20fba5d7f2990
+  MINDC_SHA256_X64: c98ae53192947807850389e3ac7ff59cee37289977105c2bc5efb893f89dade0
+  MINDC_SHA256_ARM64: 41b0b010de4fa29ac5505b5677c42c23dac5f3b5739c098754f2c0953b4b0cf8
 
 jobs:
   lint:

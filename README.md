@@ -69,6 +69,7 @@ root as above):
 |---|---|---|
 | x86_64 Linux | published `mindc` v0.10.2 (linux-x64) | mic@3 `trace_hash` `c457cf7e...` |
 | x86_64 Linux | newer `mindc` development build (reports 0.10.2) | `trace_hash` `d6c4124f...`; see [docs/mindc_alignment.md](docs/mindc_alignment.md) |
+| x86_64 Linux | published `mindc` v0.10.6 (linux-x64) + LLVM/MLIR 18 | `trace_hash` `d6c4124f...` |
 | aarch64 Linux, QEMU user-mode emulation (Ubuntu 24.04 container) | published `mindc` v0.10.2 (linux-arm64) + LLVM/MLIR 18 | `trace_hash` `c457cf7e...`, identical to x86_64. Under emulation clang exceeds mindc's fixed 60 s tool timeout at `-O3`, so this run forwarded clang at `-O0`; the root is unchanged. The CI arm64 job uses the normal `-O3` pipeline on a native runner. |
 
 ## Quick start
@@ -89,9 +90,9 @@ python3 -m pip install -r requirements.txt
 # 1. Reference oracle only (no compiler needed)
 python3 reference/bitnet_ref.py
 
-# 2. Install mindc 0.10.4 from the public release (use linux-arm64 on aarch64)
-curl -fsSLO https://github.com/star-ga/mind/releases/download/v0.10.4/mindc-linux-x64.tar.gz
-echo "b887ddedaa03a5a5d7124456d4b433bce5782b66d9dacac58c9dcf9083dc8003  mindc-linux-x64.tar.gz" | sha256sum -c -
+# 2. Install mindc 0.10.6 from the public release (use linux-arm64 on aarch64)
+curl -fsSLO https://github.com/star-ga/mind/releases/download/v0.10.6/mindc-linux-x64.tar.gz
+echo "c98ae53192947807850389e3ac7ff59cee37289977105c2bc5efb893f89dade0  mindc-linux-x64.tar.gz" | sha256sum -c -
 mkdir -p .mindc && tar -xzf mindc-linux-x64.tar.gz -C .mindc
 export MINDC="$PWD/.mindc/mindc"
 
@@ -112,9 +113,8 @@ To build the program directly:
 python3 -c "import ctypes, sys; sys.exit(ctypes.CDLL('./libbitnet.so').main())"
 ```
 
-`mindc build --release` (an executable instead of a shared library) also
-works, but needs the MIND CPU runtime library installed; the shared-library
-path above does not.
+`mindc run --backend mlir` builds an executable instead of a shared library
+and runs it.
 
 ## How it uses MIND
 
@@ -129,8 +129,8 @@ path above does not.
   `examples/governance/rng_in_kernel.mind` is the negative control: it is
   refused with `determinism::nondeterministic_in_deterministic`, and the
   harness confirms that the same file without the annotation does not raise
-  that diagnostic. The check has limits in the published 0.10.2 release
-  (it does not follow every indirect call); see
+  that diagnostic. The check has limits (it does not follow every indirect
+  call); see
   [docs/mindc_alignment.md](docs/mindc_alignment.md).
 - **mic@3 evidence artifacts.** `mindc src/bitnet.mind --emit-evidence a.mic3`
   writes the canonical IR with an embedded evidence chain. The harness emits
