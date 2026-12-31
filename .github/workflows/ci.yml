@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  # 0.10.6: the evidence check needs the label deterministic, and 0.10.8 does
-  # not prove it yet for std.sha256 (change log 0.10.8).
+  # 0.10.6: the evidence check needs the label deterministic, and 0.10.8 and
+  # 0.10.9 do not prove it yet for std.sha256 (change log 0.10.8).
   MINDC_VERSION: v0.10.6
   # sha256 of the published release archives, pinned here so a replaced
   # download cannot pass silently.
